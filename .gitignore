@@ -2,3 +2,4 @@
 logs/
 target/
 dw_seminario.duckdb
+.user.yml
