@@ -1,0 +1,14 @@
+name: 'seminario_dbt'
+version: '1.0.0'
+
+profile: 'seminario_dbt'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  seminario_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,8 @@
+seminario_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ./dw_seminario.duckdb
+      schema: analytics
+      threads: 4

@@ -1,0 +1,12 @@
+version: 2
+
+
+sources:
+  - name: raw
+    description: "Dados brutos carregados da origem (loja online)."
+    schema: raw
+    tables:
+      - name: clientes
+        description: "Tabela de clientes da loja online."
+      - name: pedidos
+        description: "Tabela de pedidos realizados na loja online."

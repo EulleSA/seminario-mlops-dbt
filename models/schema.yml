@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_clientes
+    description: "Clientes padronizados a partir da tabela raw.clientes."
+    columns:
+      - name: cliente_id
+        description: "Identificador único do cliente."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_pedidos
+    description: "Pedidos padronizados a partir da tabela raw.pedidos."
+    columns:
+      - name: pedido_id
+        description: "Identificador único do pedido."
+        data_tests:
+          - unique
+          - not_null
+      - name: status
+        description: "Status atual do pedido."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['concluido', 'pendente', 'cancelado']
+      - name: cliente_id
+        description: "Chave estrangeira para stg_clientes."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_clientes')
+                field: cliente_id
+
+  - name: vendas_por_cliente
+    description: "Tabela final no destino com o consolidado de vendas por cliente."
+    columns:
+      - name: cliente_id
+        description: "Identificador único do cliente."
+        data_tests:
+          - unique
+          - not_null
